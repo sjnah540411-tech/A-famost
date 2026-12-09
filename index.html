@@ -477,20 +477,27 @@ function drawCanvas(g){
   x.fillStyle='#93a397';x.font='22px '+F;x.textAlign='right';x.fillText('A\'Famosa 27H Scorecard '+APP_VER,W-40,Ht-30);
   return cv;
 }
+function dataURLtoFile(url,name){
+  var bin=atob(url.split(',')[1]),n=bin.length,u=new Uint8Array(n);
+  for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+  return new File([u],name,{type:'image/png'});
+}
+function showImg(url,fname){
+  modal('<h4>스코어카드 이미지</h4><img src="'+url+'"><div class="sub mt">이 화면(앱)은 바로 공유를 지원하지 않습니다.<br>이미지를 길게 눌러 저장한 뒤 카카오톡으로 보내세요.</div><div class="row mt"><a class="btn" style="flex:1;text-align:center;text-decoration:none" href="'+url+'" download="'+fname+'">다운로드</a><button class="btn pri" style="flex:1" onclick="closeModal()">닫기</button></div>');
+}
 function shareImage(){
   var g=curGame(),cv=drawCanvas(g),fname='afamosa_'+g.date.replace(/[^0-9]/g,'').slice(0,12)+'.png';
-  var showImg=function(){var url=cv.toDataURL('image/png');modal('<h4>스코어카드 이미지</h4><img src="'+url+'"><div class="sub mt">이미지를 길게 눌러 저장 후 카카오톡으로 보내세요.</div><div class="row mt"><a class="btn" style="flex:1;text-align:center;text-decoration:none" href="'+url+'" download="'+fname+'">다운로드</a><button class="btn pri" style="flex:1" onclick="closeModal()">닫기</button></div>');};
-  if(!cv.toBlob){showImg();return;}
-  cv.toBlob(function(blob){
-    try{
-      var file=new File([blob],fname,{type:'image/png'});
-      if(navigator.canShare&&navigator.canShare({files:[file]})){
-        navigator.share({files:[file],title:'A\'Famosa 스코어카드',text:buildText(g)}).catch(function(e){if(e&&e.name!=='AbortError')showImg();});
-        return;
-      }
-    }catch(e){}
-    showImg();
-  },'image/png');
+  var url=cv.toDataURL('image/png'),file=null;
+  try{file=dataURLtoFile(url,fname);}catch(e){file=null;}
+  var ok2=file&&navigator.share&&(!navigator.canShare||navigator.canShare({files:[file]}));
+  if(ok2){
+    navigator.share({files:[file],title:'A\'Famosa 스코어카드'}).catch(function(e){
+      if(e&&e.name==='AbortError')return;
+      showImg(url,fname);
+    });
+    return;
+  }
+  showImg(url,fname);
 }
 
 
