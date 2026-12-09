@@ -8,7 +8,7 @@
 <style>
 :root{--bg:#f2f5f1;--card:#fff;--tx:#1b2a1f;--sub:#5f6f63;--line:#d9e2da;--pri:#1f7a4d;--pri2:#e5f3eb;--acc:#c98a12;--bad:#c0392b;--good:#1d6fd1;}
 body.dark{--bg:#101512;--card:#1a221d;--tx:#e8efe9;--sub:#93a397;--line:#2c3830;--pri:#3fb37a;--pri2:#1e3327;--acc:#e3a83a;--bad:#ff6b5b;--good:#5aa9ff;}
-{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
+html,body,div,span,header,nav,h1,h3,h4,p,b,i,small,a,img,button,input,table,tr,th,td{box-sizing:border-box;-webkit-tap-highlight-color:transparent;margin:0;padding:0}
 html,body{height:100%;overflow:hidden;overscroll-behavior:none}
 body{font-family:-apple-system,"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;background:var(--bg);color:var(--tx);font-size:15px}
 .app{position:fixed;inset:0;display:flex;flex-direction:column}
@@ -38,7 +38,7 @@ input.nm{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);co
 .ordbox{min-height:38px;display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding:6px;border:1px dashed var(--line);border-radius:10px;margin-bottom:8px}
 .sub{color:var(--sub);font-size:12px}
 .banner{background:var(--pri2);border:1px solid var(--pri);border-radius:12px;padding:11px;margin-bottom:12px}
-/ play /
+
 .hole{border-radius:16px;color:#fff;padding:14px;margin-bottom:12px;position:relative}
 .hole .top{display:flex;justify-content:space-between;align-items:flex-start}
 .hole .no{font-size:30px;font-weight:800;line-height:1}
@@ -73,7 +73,7 @@ input.nm{flex:1;min-width:0;border:1px solid var(--line);background:var(--bg);co
 .tots{display:flex;gap:6px;flex-wrap:wrap}
 .tots div{flex:1;min-width:70px;background:var(--bg);border-radius:10px;padding:7px;text-align:center;font-size:12px;color:var(--sub)}
 .tots b{display:block;color:var(--tx);font-size:18px}
-/ table /
+
 .tw{overflow-x:auto;margin-bottom:10px}
 table.sct{border-collapse:collapse;width:100%;font-size:12px;text-align:center}
 .sct th,.sct td{border:1px solid var(--line);padding:5px 1px;min-width:24px}
@@ -92,7 +92,7 @@ table.sct{border-collapse:collapse;width:100%;font-size:12px;text-align:center}
 .hist .info{flex:1;min-width:0}
 .hist .info b{font-size:15px}
 .hist .info div{font-size:12px;color:var(--sub);margin-top:2px}
-/ modal */
+
 .mask{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
 .modal{background:var(--card);color:var(--tx);border-radius:16px;padding:18px;width:100%;max-width:360px;max-height:90%;overflow:auto}
 .modal h4{font-size:16px;margin-bottom:10px}
@@ -115,12 +115,7 @@ table.sct{border-collapse:collapse;width:100%;font-size:12px;text-align:center}
 <div id="modalRoot"></div>
 
 <script>
-/* =========================================================
-   A'Famosa Golf Resort 27H Scorecard  v.14.2TOK
-   - 코스 데이터: 미터(m) 기준, 야드는 ×1.09361 환산
-   - 핸디캡(rank): 각 9홀 내 난이도 순위(1=가장 어려움)
-     18홀: 전반 = rank×2−1, 후반 = rank×2 / 9·27홀: rank 그대로
-   ========================================================= */
+
 var APP_VER = 'v.14.2TOK';
 var COURSES = {
   R:{ko:'록키',en:'Rocky',col:'#8a5a2b',cr:36.5,sl:122,
@@ -153,7 +148,7 @@ var PRESETS = {
 };
 var LS_CUR='afm27_cur', LS_HIST='afm27_hist', LS_SET='afm27_setup', LS_DARK='afm27_dark';
 
-/* ---------- storage ---------- */
+
 function lsGet(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d;}catch(e){return d;}}
 function lsSet(k,v){try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}
 function lsDel(k){try{localStorage.removeItem(k);}catch(e){}}
@@ -164,13 +159,13 @@ var S = {
 };
 if(S.game && !S.game.done) S.tab='play';
 
-/* ---------- helpers ---------- */
+
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});}
 function today(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)+' '+('0'+d.getHours()).slice(-2)+':'+('0'+d.getMinutes()).slice(-2);}
 function holesOf(g){var a=[];g.order.forEach(function(c,k){for(var i=0;i<9;i++)a.push({c:c,k:k,i:i,par:COURSES[c].par[i]});});return a;}
-function toU(m,u){return u==='yd'?Math.round(m*1.09361):m;}
+function toU(m,u){return u==='yd'?Math.round(m/0.9144):m;}
 function uL(u){return u==='yd'?'yd':'m';}
-function hcp(g,k,i){var r=COURSES[g.order[k]].rank[i];return g.order.length===2?(k===0?2*r-1:2*r):r;}
+function hcp(g,k,i){var r=COURSES[g.order[k]].rank[i];return g.order.length===2?(k===0?r+r-1:r+r):r;}
 function dcls(d){if(d==null)return'';if(d<=-2)return'd-2';if(d===-1)return'd-1';if(d===0)return'd0';if(d===1)return'd1';return'd2';}
 function fmtD(d){return d===0?'E':(d>0?'+'+d:''+d);}
 function tot(g,p,from,to){var H=holesOf(g),s=0,par=0,n=0;for(var h=from;h<to;h++){var v=g.scores[p][h];if(v!=null){s+=v;par+=H[h].par;n++;}}return{s:s,par:par,n:n,d:s-par};}
@@ -178,18 +173,18 @@ function orderName(o){return o.map(function(c){return COURSES[c].ko;}).join(' �
 function curGame(){if(S.viewId){for(var i=0;i<S.hist.length;i++)if(S.hist[i].id===S.viewId)return S.hist[i];}return S.game;}
 function persist(){lsSet(LS_CUR,S.game);lsSet(LS_HIST,S.hist);lsSet(LS_SET,S.setup);}
 
-/* ---------- modal ---------- */
+
 function modal(html){document.getElementById('modalRoot').innerHTML='<div class="mask" onclick="if(event.target===this)closeModal()"><div class="modal">'+html+'</div></div>';}
 function closeModal(){document.getElementById('modalRoot').innerHTML='';}
-var _cb=null;
-function ask(msg,okText,cb){_cb=cb;modal('<h4>확인</h4><p style="margin-bottom:14px;line-height:1.5">'+msg+'</p><div class="row"><button class="btn" style="flex:1" onclick="closeModal()">취소</button><button class="btn pri" style="flex:1" onclick="var f=_cb;closeModal();f&&f()">'+okText+'</button></div>');}
+var cbF=null;
+function ask(msg,okText,cb){cbF=cb;modal('<h4>확인</h4><p style="margin-bottom:14px;line-height:1.5">'+msg+'</p><div class="row"><button class="btn" style="flex:1" onclick="closeModal()">취소</button><button class="btn pri" style="flex:1" onclick="var f=cbF;closeModal();f&&f()">'+okText+'</button></div>');}
 function toast(msg){modal('<p style="text-align:center;line-height:1.5">'+msg+'</p><button class="btn pri full mt" onclick="closeModal()">확인</button>');}
 
-/* ---------- dark ---------- */
+
 function applyDark(){var d=lsGet(LS_DARK,false);document.body.classList.toggle('dark',d);document.getElementById('darkBtn').textContent=d?'☀️':'🌙';}
 function toggleDark(){lsSet(LS_DARK,!lsGet(LS_DARK,false));applyDark();}
 
-/* ---------- nav ---------- */
+
 function go(t){S.tab=t;if(t!=='card')S.viewId=null;render();document.getElementById('main').scrollTop=0;}
 function renderNav(){
   var hasG=S.game&&!S.game.done;
@@ -208,7 +203,7 @@ function render(){
   else m.innerHTML=renderHist();
 }
 
-/* ================= SETUP ================= */
+
 function renderSetup(){
   var su=S.setup,need=su.mode/9,h='';
   if(S.game&&!S.game.done){
@@ -254,7 +249,7 @@ function startGame(){
     var g={id:'g'+Date.now(),ver:APP_VER,date:today(),order:su.order.slice(),unit:su.unit,
       players:su.players.map(function(p,i){return{name:(p.name||'').trim()||('플레이어'+(i+1)),tee:p.tee};}),
       scores:[],cur:0,done:false};
-    g.players.forEach(function(){g.scores.push(new Array(g.order.length*9).fill(null));});
+    g.players.forEach(function(){g.scores.push(new Array(Math.imul(g.order.length,9)).fill(null));});
     S.game=g;persist();go('play');
   };
   if(S.game&&!S.game.done)ask('진행 중인 경기가 있습니다.<br>새 경기를 시작하면 진행 중 경기는 기록에 저장됩니다.','새 경기 시작',function(){archive(S.game);mk();});
@@ -270,7 +265,7 @@ function renderInfo(){
   return h;
 }
 
-/* ================= PLAY ================= */
+
 function renderPlay(){
   var g=S.game;if(!g||g.done)return'<div class="card">진행 중인 경기가 없습니다.</div>';
   var H=holesOf(g),N=H.length,cur=g.cur,ho=H[cur],C=COURSES[ho.c],h='';
@@ -295,8 +290,8 @@ function renderPlay(){
 
   h+='<div class="card"><h3>홀 이동 (건너뛰기 가능)</h3>';
   g.order.forEach(function(c,k){
-    h+='<div class="glabel" style="color:'+COURSES[c].col+'">'+COURSES[c].ko+' · '+(function(){var a=[];g.players.forEach(function(p,pi){var t=tot(g,pi,k9,k9+9);a.push(t.n?t.s:'-');});return a.join(' / ');})()+'</div><div class="grid">';
-    for(var i=0;i<9;i++){var x=k*9+i,cnt=g.scores.filter(function(r){return r[x]!=null;}).length;
+    h+='<div class="glabel" style="color:'+COURSES[c].col+'">'+COURSES[c].ko+' · '+(function(){var a=[];g.players.forEach(function(p,pi){var t=tot(g,pi,Math.imul(k,9),Math.imul(k,9)+9);a.push(t.n?t.s:'-');});return a.join(' / ');})()+'</div><div class="grid">';
+    for(var i=0;i<9;i++){var x=Math.imul(k,9)+i,cnt=g.scores.filter(function(r){return r[x]!=null;}).length;
       var cl=x===cur?'cur':(cnt===g.players.length?'done':(cnt?'part':''));
       h+='<button class="'+cl+'" onclick="jumpH('+x+')">'+(i+1)+'</button>';}
     h+='</div>';
@@ -313,33 +308,33 @@ function setSc(g,p,h,v){if(v!=null)v=Math.max(1,Math.min(15,v));g.scores[p][h]=v
 function bump(p,d){var g=S.game,H=holesOf(g),v=g.scores[p][g.cur];setSc(g,p,g.cur,v==null?H[g.cur].par+d:v+d);persist();render();}
 function tapScore(p){var g=S.game,H=holesOf(g);if(g.scores[p][g.cur]==null){setSc(g,p,g.cur,H[g.cur].par);persist();render();}else openEdit(p,g.cur);}
 function allPar(){var g=S.game,H=holesOf(g);g.scores.forEach(function(r){if(r[g.cur]==null)r[g.cur]=H[g.cur].par;});persist();render();}
-function moveH(d){var g=S.game,N=g.order.length9;g.cur=Math.max(0,Math.min(N-1,g.cur+d));persist();render();document.getElementById('main').scrollTop=0;}
+function moveH(d){var g=S.game,N=Math.imul(g.order.length,9);g.cur=Math.max(0,Math.min(N-1,g.cur+d));persist();render();document.getElementById('main').scrollTop=0;}
 function jumpH(x){S.game.cur=x;persist();render();document.getElementById('main').scrollTop=0;}
 function finishAsk(){
-  var g=S.game,N=g.order.length9,blank=0;g.scores.forEach(function(r){r.forEach(function(v){if(v==null)blank++;});});
+  var g=S.game,N=Math.imul(g.order.length,9),blank=0;g.scores.forEach(function(r){r.forEach(function(v){if(v==null)blank++;});});
   ask((blank?'미입력 칸이 <b>'+blank+'개</b> 있습니다.<br>':'')+'경기를 종료하고 기록에 저장할까요?','종료·저장',function(){
     var id=archive(g);S.game=null;lsDel(LS_CUR);S.viewId=id;S.tab='card';render();
   });
 }
 function archive(g){g.done=true;var i;for(i=0;i<S.hist.length;i++)if(S.hist[i].id===g.id){S.hist[i]=g;break;}if(i===S.hist.length)S.hist.unshift(g);lsSet(LS_HIST,S.hist);return g.id;}
 
-/* ---------- edit modal (play & card & history) ---------- */
-var _ed=null;
+
+var edS=null;
 function openEdit(p,h){
   var g=curGame();if(!g)return;var H=holesOf(g),ho=H[h];
-  _ed={p:p,h:h,v:g.scores[p][h]==null?ho.par:g.scores[p][h]};
+  edS={p:p,h:h,v:g.scores[p][h]==null?ho.par:g.scores[p][h]};
   drawEdit();
 }
 function drawEdit(){
-  var g=curGame(),H=holesOf(g),ho=H[_ed.h],d=_ed.v-ho.par;
-  modal('<h4>'+esc(g.players[_ed.p].name)+' · '+COURSES[ho.c].ko+' '+(ho.i+1)+'번홀 (Par '+ho.par+')</h4>'+
-    '<div class="row" style="justify-content:center;gap:14px;margin:10px 0 16px"><button class="pm" onclick="_ed.v=Math.max(1,_ed.v-1);drawEdit()">−</button><button class="sc '+dcls(d)+'" style="width:72px;height:60px">'+_ed.v+'</button><button class="pm" onclick="_ed.v=Math.min(15,_ed.v+1);drawEdit()">+</button></div>'+
+  var g=curGame(),H=holesOf(g),ho=H[edS.h],d=edS.v-ho.par;
+  modal('<h4>'+esc(g.players[edS.p].name)+' · '+COURSES[ho.c].ko+' '+(ho.i+1)+'번홀 (Par '+ho.par+')</h4>'+
+    '<div class="row" style="justify-content:center;gap:14px;margin:10px 0 16px"><button class="pm" onclick="edS.v=Math.max(1,edS.v-1);drawEdit()">−</button><button class="sc '+dcls(d)+'" style="width:72px;height:60px">'+edS.v+'</button><button class="pm" onclick="edS.v=Math.min(15,edS.v+1);drawEdit()">+</button></div>'+
     '<div style="text-align:center;margin-bottom:12px" class="sub">'+fmtD(d)+' '+(['','버디','파','보기','더블보기'][d+2]||(d<=-2?'이글 이하':'트리플 이상'))+'</div>'+
     '<div class="row"><button class="btn warn" style="flex:1" onclick="saveEdit(true)">지우기</button><button class="btn" style="flex:1" onclick="closeModal()">취소</button><button class="btn pri" style="flex:1" onclick="saveEdit(false)">저장</button></div>');
 }
-function saveEdit(clear){var g=curGame();g.scores[_ed.p][_ed.h]=clear?null:_ed.v;persist();closeModal();render();}
+function saveEdit(clear){var g=curGame();g.scores[edS.p][edS.h]=clear?null:edS.v;persist();closeModal();render();}
 
-/* ================= SCORECARD ================= /
+
 function renderCard(){
   var g=curGame();if(!g)return'<div class="card">표시할 경기가 없습니다.</div>';
   var H=holesOf(g),N=H.length,h='';
@@ -353,9 +348,9 @@ function renderCard(){
     h+='<tr class="par"><td class="lb">Par</td>'+C.par.map(function(x){return'<td>'+x+'</td>';}).join('')+'<td>36</td></tr>';
     h+='<tr class="par"><td class="lb">HCP</td>';for(i=0;i<9;i++)h+='<td>'+hcp(g,k,i)+'</td>';h+='<td></td></tr>';
     g.players.forEach(function(p,pi){
-      var t=tot(g,pi,k9,k9+9);
+      var t=tot(g,pi,Math.imul(k,9),Math.imul(k,9)+9);
       h+='<tr><td class="lb">'+esc(p.name)+'</td>';
-      for(var i=0;i<9;i++){var x=k9+i,v=g.scores[pi][x];h+='<td class="cell" onclick="openEdit('+pi+','+x+')">'+(v==null?'<span style="color:var(--sub)">·</span>':'<span class="'+dcls(v-C.par[i])+'">'+v+'</span>')+'</td>';}
+      for(var i=0;i<9;i++){var x=Math.imul(k,9)+i,v=g.scores[pi][x];h+='<td class="cell" onclick="openEdit('+pi+','+x+')">'+(v==null?'<span style="color:var(--sub)">·</span>':'<span class="'+dcls(v-C.par[i])+'">'+v+'</span>')+'</td>';}
       h+='<td class="sum">'+(t.n?t.s:'-')+'</td></tr>';
     });
     h+='</table></div>';
@@ -366,7 +361,7 @@ function renderCard(){
   var rk=g.players.map(function(p,pi){return{pi:pi,t:tot(g,pi,0,N)};}).sort(function(a,b){return a.t.s-b.t.s;});
   rk.forEach(function(r){var p=g.players[r.pi];
     h+='<tr><td class="lb">'+esc(p.name)+'</td><td>'+TEES[p.tee].ko+'</td>';
-    g.order.forEach(function(c,k){var t=tot(g,r.pi,k9,k9+9);h+='<td>'+(t.n?t.s:'-')+'</td>';});
+    g.order.forEach(function(c,k){var t=tot(g,r.pi,Math.imul(k,9),Math.imul(k,9)+9);h+='<td>'+(t.n?t.s:'-')+'</td>';});
     h+='<td class="sum">'+(r.t.n?r.t.s:'-')+'</td><td class="sum">'+(r.t.n?fmtD(r.t.d):'-')+'</td></tr>';});
   h+='</table>';
   var stats=g.players.map(function(p,pi){var c={e:0,b:0,p:0,bo:0,db:0};g.scores[pi].forEach(function(v,x){if(v==null)return;var d=v-H[x].par;if(d<=-2)c.e++;else if(d===-1)c.b++;else if(d===0)c.p++;else if(d===1)c.bo++;else c.db++;});return esc(p.name)+': 이글↓'+c.e+' 버디'+c.b+' 파'+c.p+' 보기'+c.bo+' 더블↑'+c.db;});
@@ -377,13 +372,13 @@ function renderCard(){
   return h;
 }
 
-/* ================= HISTORY ================= /
+
 function renderHist(){
   var h='';
   if(!S.hist.length)return'<div class="card" style="text-align:center;color:var(--sub)">저장된 기록이 없습니다.</div>';
   h+='<div class="sub" style="margin-bottom:8px">총 '+S.hist.length+'개 기록 · 눌러서 보기/수정</div>';
   S.hist.forEach(function(g,gi){
-    var N=g.order.length9;
+    var N=Math.imul(g.order.length,9);
     var line=g.players.map(function(p,pi){var t=tot(g,pi,0,N);return esc(p.name)+' '+(t.n?t.s+'('+fmtD(t.d)+')':'-');}).join(' · ');
     h+='<div class="card hist"><div class="info" onclick="viewHist(\''+g.id+'\')"><b>'+orderName(g.order)+'</b> <span class="sub">'+N+'홀</span><div>'+esc(g.date)+'</div><div>'+line+'</div></div>'+
        '<button class="btn" onclick="resumeHist(\''+g.id+'\')" title="이어하기">↩︎</button><button class="btn warn" onclick="delHist(\''+g.id+'\')">🗑</button></div>';
@@ -403,33 +398,33 @@ function resumeHist(id){
 }
 function backupAsk(){
   var txt=JSON.stringify(S.hist);
-  copyText(txt,function(오케이){toast(ok?'전체 기록('+S.hist.length+'건)이 클립보드에 복사되었습니다.<br>메모장·카톡 나에게 보내기에 붙여넣어 보관하세요.':'복사에 실패했습니다.');});
+  copyText(txt,function(res){toast(res?'전체 기록('+S.hist.length+'건)이 클립보드에 복사되었습니다.<br>메모장·카톡 나에게 보내기에 붙여넣어 보관하세요.':'복사에 실패했습니다.');});
 }
 
-/* ================= SHARE ================= */
+
 function copyText(t,cb){
   if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(function(){cb(true);},function(){cb(fallbackCopy(t));});}
   else cb(fallbackCopy(t));
 }
-function fallbackCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=document.execCommand('copy');document.body.removeChild(ta);return ok;}catch(e){return false;}}
+function fallbackCopy(t){try{var ta=document.createElement('textarea');ta.value=t;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var res=document.execCommand('copy');document.body.removeChild(ta);return res;}catch(e){return false;}}
 function buildText(g){
-  var N=g.order.length*9,t='⛳ A\'Famosa 골프 리조트 (말라카)\n'+g.date+' · '+orderName(g.order)+' · '+N+'홀\n';
+  var N=Math.imul(g.order.length,9),t='⛳ A\'Famosa 골프 리조트 (말라카)\n'+g.date+' · '+orderName(g.order)+' · '+N+'홀\n';
   var rk=g.players.map(function(p,pi){return{p:p,pi:pi,t:tot(g,pi,0,N)};}).sort(function(a,b){return a.t.s-b.t.s;});
   rk.forEach(function(r,i){
     t+='\n'+(i+1)+'위 '+r.p.name+' ('+TEES[r.p.tee].ko+') '+(r.t.n?r.t.s+'타 '+fmtD(r.t.d):'-')+'\n   ';
-    t+=g.order.map(function(c,k){var s=tot(g,r.pi,k*9,k*9+9);return COURSES[c].ko+' '+(s.n?s.s:'-');}).join(' · ');
+    t+=g.order.map(function(c,k){var s=tot(g,r.pi,Math.imul(k,9),Math.imul(k,9)+9);return COURSES[c].ko+' '+(s.n?s.s:'-');}).join(' · ');
   });
   return t+'\n\n— 스코어카드 '+APP_VER;
 }
 function shareText(){
   var g=curGame(),t=buildText(g);
   if(navigator.share){navigator.share({text:t}).catch(function(){});}
-  else copyText(t,function(오케이){toast(ok?'결과가 복사되었습니다.<br>카카오톡에 붙여넣기 하세요.':'복사 실패');});
+  else copyText(t,function(res){toast(res?'결과가 복사되었습니다.<br>카카오톡에 붙여넣기 하세요.':'복사 실패');});
 }
-/* Canvas: CSS 변수 사용 안 함 (WebView 호환) — 모든 색 직접 지정 */
+
 function drawCanvas(g){
-  var H=holesOf(g),N=H.length,P=g.players.length,W=1080,LW=210,CW=80,SW=W-LW-CW*9,RH=58;
-  var blockH=RH*(2+P)+40,Ht=180+blockH*g.order.length+(P*64+64)+70;
+  var H=holesOf(g),N=H.length,P=g.players.length,W=1080,LW=210,SW=156,RH=58,cw=76;
+  var blockH=Math.imul(RH,2+P)+40,Ht=180+Math.imul(blockH,g.order.length)+Math.imul(P,64)+64+70;
   var cv=document.createElement('canvas');cv.width=W;cv.height=Ht;var x=cv.getContext('2d');
   var F='"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif';
   x.fillStyle='#f4f7f3';x.fillRect(0,0,W,Ht);
@@ -443,33 +438,32 @@ function drawCanvas(g){
     var C=COURSES[c];
     x.fillStyle=C.col;x.fillRect(30,y,W-60,RH);
     x.fillStyle='#fff';x.font='bold 30px '+F;x.textAlign='left';x.fillText(C.ko+' ('+C.en+')',44,y+RH/2+1);
-    var bx=30+LW-30,cw=(W-60-(LW-30)-SW)/9;
-    for(var i=0;i<9;i++){x.textAlign='center';x.fillText(''+(i+1),bx+cw*i+cw/2,y+RH/2+1);}
-    x.fillText(g.order.length===2?(k===0?'OUT':'IN'):'계',bx+cw*9+SW/2,y+RH/2+1);
+    var bx=LW;
+    for(var i=0;i<9;i++){x.textAlign='center';x.fillText(''+(i+1),bx+Math.imul(cw,i)+cw/2,y+RH/2+1);}
+    x.fillText(g.order.length===2?(k===0?'OUT':'IN'):'계',bx+Math.imul(cw,9)+SW/2,y+RH/2+1);
     y+=RH;
     x.textAlign='left';x.fillStyle='#e9efe9';x.fillRect(30,y,W-60,RH);
     cell('Par',30,y,LW-30,'#e9efe9','#5f6f63','bold 28px '+F);
-    for(i=0;i<9;i++)cell(''+C.par[i],bx+cw*i,y,cw,'#e9efe9','#5f6f63');
-    cell('36',bx+cw*9,y,SW,'#e9efe9','#5f6f63','bold 28px '+F);
+    for(i=0;i<9;i++)cell(''+C.par[i],bx+Math.imul(cw,i),y,cw,'#e9efe9','#5f6f63');
+    cell('36',bx+Math.imul(cw,9),y,SW,'#e9efe9','#5f6f63','bold 28px '+F);
     y+=RH;
     g.players.forEach(function(p,pi){
       x.fillStyle='#ffffff';x.fillRect(30,y,W-60,RH);
       var nm=p.name.length>6?p.name.slice(0,6)+'…':p.name;
       cell(nm,30,y,LW-30,'#ffffff','#1b2a1f','bold 28px '+F);
       for(var i=0;i<9;i++){
-        var v=g.scores[pi][k*9+i],cx=bx+cw*i;cell('',cx,y,cw,'#ffffff');
+        var v=g.scores[pi][Math.imul(k,9)+i],cx=bx+Math.imul(cw,i);cell('',cx,y,cw,'#ffffff');
         if(v!=null){var d=v-C.par[i],fg='#1b2a1f',mx=cx+cw/2,my=y+RH/2;
-          if(d<=-1){x.fillStyle=d<=-2?'#c98a12':'#1d6fd1';x.beginPath();x.arc(mx,my,22,0,Math.PI*2);x.fill();fg='#fff';}
+          if(d<=-1){x.fillStyle=d<=-2?'#c98a12':'#1d6fd1';x.beginPath();x.arc(mx,my,22,0,Math.PI+Math.PI);x.fill();fg='#fff';}
           else if(d===1){x.fillStyle='#fbe3d6';x.fillRect(mx-22,my-22,44,44);fg='#8a3b12';}
           else if(d>=2){x.fillStyle='#c0392b';x.fillRect(mx-22,my-22,44,44);fg='#fff';}
           x.fillStyle=fg;x.font='bold 30px '+F;x.textAlign='center';x.fillText(''+v,mx,my+1);}
       }
-      var t=tot(g,pi,k*9,k*9+9);cell(t.n?''+t.s:'-',bx+cw*9,y,SW,'#e5f3eb','#1b2a1f','bold 30px '+F);
+      var t=tot(g,pi,Math.imul(k,9),Math.imul(k,9)+9);cell(t.n?''+t.s:'-',bx+Math.imul(cw,9),y,SW,'#e5f3eb','#1b2a1f','bold 30px '+F);
       y+=RH;
     });
     y+=40;
   });
-  // summary
   x.fillStyle='#1f7a4d';x.fillRect(30,y,W-60,64);x.fillStyle='#fff';x.font='bold 32px '+F;x.textAlign='left';x.fillText('최종 결과',48,y+33);y+=64;
   var rk=g.players.map(function(p,pi){return{p:p,t:tot(g,pi,0,N)};}).sort(function(a,b){return a.t.s-b.t.s;});
   rk.forEach(function(r,i){
@@ -499,7 +493,7 @@ function shareImage(){
   },'image/png');
 }
 
-/* ---------- init ---------- */
+
 applyDark();render();
 </script>
 </body>
